@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="initial-scale=1, width=device-width">
+
+<link rel="stylesheet" href="css/leaflet.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fdfaff;
+}
+
+/* ===== BORDER LUCU ===== */
+.container {
+    display: flex;
+    height: 100vh;
+    border: 10px solid #d6b3ff;
+    border-radius: 20px;
+    margin: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(150, 100, 200, 0.2);
+}
+
+/* ===== MAP ===== */
+#map {
+    flex: 3;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    flex: 1;
+    background: #ffffff;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* ===== TITLE ===== */
+.title {
+    background: linear-gradient(135deg, #e6ccff, #f3e6ff);
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: #6a0dad;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* ===== CARD ===== */
+.card {
+    background: #faf6ff;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    font-size: 14px;
+}
+
+/* ===== BADGE ===== */
+.badge {
+    display: inline-block;
+    background: #e6ccff;
+    color: #6a0dad;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* ===== COMPASS LUCU ===== */
+.compass {
+    text-align: center;
+    font-size: 28px;
+    margin-top: 10px;
+    color: #6a0dad;
+}
+
+.compass span {
+    display: block;
+    font-size: 12px;
+}
+
+/* ===== SCALE ===== */
+.scale {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.scale-bar {
+    height: 8px;
+    border-radius: 5px;
+    background: linear-gradient(to right, #6a0dad 50%, #eee 50%);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div>
+            <div class="title">
+            MAP KECAMATAN TOULUAAN
+            </div>
+
+            <div class="card">
+                <b>📍 Kecamatan:</b><br>
+                Touluaan <br>
+                <span class="badge">Minahasa Tenggara</span>
+            </div>
+
+            <div class="card">
+                <b>🗺️ Tentang Peta:</b><br>
+                Menampilkan batas wilayah kecamatan Touluaan.
+            </div>
+
+            <div class="card">
+                <b>👩‍💻 Dibuat oleh:</b><br>
+                Clarisa Y. Punuindoong<br>
+                <span class="badge">241011060030</span>
+            </div>
+        </div>
+
+        <!-- COMPASS -->
+      <div class="card">
+    <div class="compass">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+            <polygon points="50,5 60,40 95,50 60,60 50,95 40,60 5,50 40,40"
+                     fill="none"
+                     stroke="#6a0dad"
+                     stroke-width="2"
+                     stroke-linejoin="round"/>
+            <circle cx="50" cy="50" r="4" fill="#6a0dad"/>
+        </svg>
+    </div>
+</div>
+        <!-- SCALE -->
+        <div class="card scale">
+            0 &nbsp;&nbsp; 1 &nbsp;&nbsp; 2 km
+            <div class="scale-bar"></div>
+        </div>
+
+        <div class="footer">
+             OpenStreetMap 
+        </div>
+
+    </div>
+</div>
+
+<script src="js/leaflet.js"></script>
+<script src="data/KecamatanTouluaan_2.js"></script>
+
+<script>
+var map = L.map('map').setView([1.09, 124.62], 11);
+
+// BASEMAP
+L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+    maxZoom: 20
+}).addTo(map);
+
+// STYLE LAYER
+function styleLayer() {
+    return {
+        color: "#6a0dad",
+        weight: 1,
+        fillColor: "#e6ccff",
+        fillOpacity: 0.7
+    };
+}
+
+// GEOJSON
+L.geoJSON(json_KecamatanTouluaan_2, {
+    style: styleLayer
+}).addTo(map);
+</script>
+
+</body>
+</html>
